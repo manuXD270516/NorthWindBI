@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.4.0" />
+  <PropertyGroup>
+    <Name>NorthWindDW</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ModelCollation>3082, CI</ModelCollation>
+    <DefaultSchema>dbo</DefaultSchema>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Los datos de referencia se incluyen desde el post-deploy con :r, no como objetos del modelo. -->
+    <Build Remove="Scripts\**" />
+    <PostDeploy Include="Scripts\Script.PostDeployment.sql" />
+    <None Include="Scripts\PackageConfig.data.sql" />
+    <None Include="Scripts\DimDate.data.sql" />
+    <None Include="Scripts\UnknownDate.data.sql" />
+    <None Include="Scripts\UnknownMembers.data.sql" />
+  </ItemGroup>
+</Project>
