@@ -355,7 +355,7 @@ python NorthWindOLAP\generador\generar_bim.py
 .\tests\05_prueba_olap.ps1
 ```
 
-`desplegar_olap.ps1` usa `Microsoft.AnalysisServices.Tabular.dll`, que instala SQL Server con Integration Services, y no guarda credenciales: el procesamiento corre con la cuenta de servicio de SSAS (`NT Service\MSSQLServerOLAPService`), que recibe `db_datareader` en NorthWindDW. Ese paso crea el login y el usuario si no existen, así que quien corre el script necesita permisos para administrar logins en SQL Server (por ejemplo `sysadmin`) y ser administrador de Analysis Services. Desde Visual Studio: abrir `NorthWindBI.sln`, clic derecho en `NorthWindOLAP` y *Deploy*. El modelo se consulta desde Excel (Datos › Obtener datos › Desde Analysis Services, servidor `localhost`, base `NorthWindOLAP`), Power BI o SSMS.
+`desplegar_olap.ps1` usa `Microsoft.AnalysisServices.Tabular.dll`, que instala SQL Server con Integration Services, y no guarda credenciales: el procesamiento corre con la cuenta de servicio de SSAS (`NT Service\MSSQLServerOLAPService`), que recibe `db_datareader` en NorthWindDW. Ese paso crea el login y el usuario si no existen, así que quien corre el script necesita permisos para administrar logins en SQL Server (por ejemplo `sysadmin`) y ser administrador de Analysis Services. Desde Visual Studio: abrir `NorthWindBI.sln`, clic derecho en `NorthWindOLAP` y *Deploy* (con SQL Server 2025 *Standard Developer* no funciona: ver Limitaciones). El modelo se consulta desde Excel (Datos › Obtener datos › Desde Analysis Services, servidor `localhost`, base `NorthWindOLAP`), Power BI o SSMS.
 
 ### Verificación del modelo
 
@@ -398,6 +398,7 @@ Ejemplo de análisis por año:
 Limitaciones:
 - El modelo se procesa completo; no hay particiones incrementales. Con este volumen tarda segundos.
 - Las dimensiones son de tipo 1, como el almacén, así que los cortes usan los atributos actuales.
+- La extensión *Analysis Services Projects 2022+* 4.0.0 no se conecta a la instancia de SQL Server 2025 Developer cuando se instala con la edición *Standard Developer*. Su cliente (AMO 17.0.39) responde "The current edition 'StandardDeveloper64' of the target SQL Server Analysis Services instance is not supported by the client". Por eso, al abrir el modelo en Visual Studio hay que elegir **Integrated workspace**, que usa el motor propio de la extensión, y desplegar con `deploy\desplegar_olap.ps1`, que usa el cliente de SQL Server 2025. Con la edición *Enterprise Developer* este problema no debería aparecer, pero no se probó.
 - El modelo no tiene roles: solo los administradores del servidor de Analysis Services pueden consultarlo. Para que otros usuarios lo abran desde Excel o Power BI habría que agregar un rol de lectura.
 - Las etiquetas de semestre y trimestre son las de `DimDate` (números), sin el año delante; en la jerarquía se leen bien porque cuelgan del año.
 - El crecimiento de 1997 se calcula contra 1996, que solo tiene datos desde julio.
