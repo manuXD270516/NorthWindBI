@@ -1,4 +1,8 @@
-bin/
+**/bin/*
+# El proyecto SSIS se versiona compilado, como BikeStoresETL de la clase.
+!NorthWindETL/bin/Development/
+NorthWindETL/bin/Development/*
+!NorthWindETL/bin/Development/NorthWindETL.ispac
 obj/
 .vs/
 *.user

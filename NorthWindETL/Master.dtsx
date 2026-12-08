@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/8/2026 3:32:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-188BJQOG"
+  DTS:CreatorName="LAPTOP-188BJQOG\Manuel Saavedra"
+  DTS:Description="Carga completa: dimensiones y luego FactOrders"
+  DTS:DTSID="{1BDBCAA4-F9C1-44D0-8040-E426CD94748A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Master"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{233493A0-DD3B-4108-8924-B55961693675}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Run DimCustomer"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{57032F94-0E54-43DE-AB24-6D9FB4D4E20D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run DimCustomer"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DimCustomer.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run DimEmployee"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{C2AF2314-8912-48AD-952A-E1D1EF3D35E3}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run DimEmployee"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DimEmployee.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run DimProduct"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{C163E260-03AE-47C4-93BA-12CBC1AF7143}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run DimProduct"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DimProduct.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run DimShipper"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{960E1B4B-2ED1-4C0D-84A0-4FDFEF602476}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run DimShipper"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DimShipper.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run FactOrders"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{F5500C67-1AB2-48D2-A7F8-69C802F56983}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run FactOrders"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>FactOrders.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{3AB71E23-5508-4681-9C8D-C0AD16C20544\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{3AB71E23-5508-4681-9C8D-C0AD16C20544}"
+      DTS:From="Package\Run DimEmployee"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{3AB71E23-5508-4681-9C8D-C0AD16C20544}"
+      DTS:To="Package\Run DimProduct" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{47462FE0-9F21-4F4A-A929-385537F8B4F9\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{47462FE0-9F21-4F4A-A929-385537F8B4F9}"
+      DTS:From="Package\Run DimCustomer"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{47462FE0-9F21-4F4A-A929-385537F8B4F9}"
+      DTS:To="Package\Run DimEmployee" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{4E41A26C-F897-434B-9F0D-5B10BEE97AF7\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{4E41A26C-F897-434B-9F0D-5B10BEE97AF7}"
+      DTS:From="Package\Run DimShipper"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4E41A26C-F897-434B-9F0D-5B10BEE97AF7}"
+      DTS:To="Package\Run FactOrders" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B1989A28-2C03-4128-899E-E8BEE26A9BA6\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B1989A28-2C03-4128-899E-E8BEE26A9BA6}"
+      DTS:From="Package\Run DimProduct"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B1989A28-2C03-4128-899E-E8BEE26A9BA6}"
+      DTS:To="Package\Run DimShipper" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

@@ -7,6 +7,8 @@ Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "NorthWindOLTP", "NorthWindO
 EndProject
 Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "NorthWindDW", "NorthWindDW\NorthWindDW.sqlproj", "{A08B4169-063C-4671-A73F-F58BA5D4C07F}"
 EndProject
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "NorthWindETL", "NorthWindETL\NorthWindETL.dtproj", "{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,12 @@ Global
 		{A08B4169-063C-4671-A73F-F58BA5D4C07F}.Release|x64.Build.0 = Release|Any CPU
 		{A08B4169-063C-4671-A73F-F58BA5D4C07F}.Release|x86.ActiveCfg = Release|Any CPU
 		{A08B4169-063C-4671-A73F-F58BA5D4C07F}.Release|x86.Build.0 = Release|Any CPU
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Debug|Any CPU.ActiveCfg = Development
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Debug|x64.ActiveCfg = Development
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Debug|x86.ActiveCfg = Development
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|Any CPU.ActiveCfg = Development
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|x64.ActiveCfg = Development
+		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|x86.ActiveCfg = Development
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
