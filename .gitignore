@@ -8,3 +8,7 @@ obj/
 *.user
 *.dbmdl
 *.jfm
+# Modelo tabular: archivos de usuario y de diseño local de Visual Studio
+*.settings
+*.bim.layout
+*.bim_*.settings

@@ -1,0 +1,1279 @@
+{
+  "name": "SemanticModel",
+  "id": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-ES",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;NorthWindDW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "NorthWindDW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "localhost;NorthWindDW",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Cliente",
+        "description": "Clientes (DimCustomer). CustomerSK = -1 es el miembro desconocido (sin país ni ciudad).",
+        "columns": [
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "sourceColumn": "CustomerSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CompanyName",
+            "dataType": "string",
+            "sourceColumn": "CompanyName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ContactName",
+            "dataType": "string",
+            "sourceColumn": "ContactName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ContactTitle",
+            "dataType": "string",
+            "sourceColumn": "ContactTitle",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "PostalCode",
+            "dataType": "string",
+            "sourceColumn": "PostalCode",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_DimCustomer",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_DimCustomer = Source{[Schema=\"dbo\",Item=\"DimCustomer\"]}[Data]",
+                "in",
+                "    dbo_DimCustomer"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geografía",
+            "levels": [
+              {
+                "name": "Country",
+                "ordinal": 0,
+                "column": "Country"
+              },
+              {
+                "name": "City",
+                "ordinal": 1,
+                "column": "City"
+              },
+              {
+                "name": "CompanyName",
+                "ordinal": 2,
+                "column": "CompanyName"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimCustomer"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Empleado",
+        "description": "Empleados vendedores (DimEmployee) con su jefe y región de ventas.",
+        "columns": [
+          {
+            "name": "EmployeeSK",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "EmployeeID",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "FullName",
+            "dataType": "string",
+            "sourceColumn": "FullName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "LastName",
+            "dataType": "string",
+            "sourceColumn": "LastName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "FirstName",
+            "dataType": "string",
+            "sourceColumn": "FirstName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Title",
+            "dataType": "string",
+            "sourceColumn": "Title",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "TitleOfCourtesy",
+            "dataType": "string",
+            "sourceColumn": "TitleOfCourtesy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "BirthDate",
+            "dataType": "dateTime",
+            "sourceColumn": "BirthDate",
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "HireDate",
+            "dataType": "dateTime",
+            "sourceColumn": "HireDate",
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ReportsToID",
+            "dataType": "int64",
+            "sourceColumn": "ReportsToID",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ReportsToName",
+            "dataType": "string",
+            "sourceColumn": "ReportsToName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SalesRegion",
+            "dataType": "string",
+            "sourceColumn": "SalesRegion",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_DimEmployee",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_DimEmployee = Source{[Schema=\"dbo\",Item=\"DimEmployee\"]}[Data]",
+                "in",
+                "    dbo_DimEmployee"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Región - Empleado",
+            "levels": [
+              {
+                "name": "SalesRegion",
+                "ordinal": 0,
+                "column": "SalesRegion"
+              },
+              {
+                "name": "FullName",
+                "ordinal": 1,
+                "column": "FullName"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimEmployee"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Producto",
+        "description": "Productos (DimProduct) con categoría y proveedor.",
+        "columns": [
+          {
+            "name": "ProductSK",
+            "dataType": "int64",
+            "sourceColumn": "ProductSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ProductID",
+            "dataType": "int64",
+            "sourceColumn": "ProductID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ProductName",
+            "dataType": "string",
+            "sourceColumn": "ProductName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CategoryName",
+            "dataType": "string",
+            "sourceColumn": "CategoryName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SupplierName",
+            "dataType": "string",
+            "sourceColumn": "SupplierName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SupplierCountry",
+            "dataType": "string",
+            "sourceColumn": "SupplierCountry",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "QuantityPerUnit",
+            "dataType": "string",
+            "sourceColumn": "QuantityPerUnit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ListPrice",
+            "dataType": "decimal",
+            "sourceColumn": "ListPrice",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Discontinued",
+            "dataType": "boolean",
+            "sourceColumn": "Discontinued",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_DimProduct",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_DimProduct = Source{[Schema=\"dbo\",Item=\"DimProduct\"]}[Data]",
+                "in",
+                "    dbo_DimProduct"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Categoría - Producto",
+            "levels": [
+              {
+                "name": "CategoryName",
+                "ordinal": 0,
+                "column": "CategoryName"
+              },
+              {
+                "name": "ProductName",
+                "ordinal": 1,
+                "column": "ProductName"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimProduct"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Transportista",
+        "description": "Empresas de envío (DimShipper).",
+        "columns": [
+          {
+            "name": "ShipperSK",
+            "dataType": "int64",
+            "sourceColumn": "ShipperSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ShipperID",
+            "dataType": "int64",
+            "sourceColumn": "ShipperID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "CompanyName",
+            "dataType": "string",
+            "sourceColumn": "CompanyName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_DimShipper",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_DimShipper = Source{[Schema=\"dbo\",Item=\"DimShipper\"]}[Data]",
+                "in",
+                "    dbo_DimShipper"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimShipper"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Fecha",
+        "description": "Calendario (DimDate). DateKey = 0 es 'Sin fecha' (pedidos no enviados).",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate",
+            "formatString": "dd/mm/yyyy",
+            "isKey": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DayNumberOfWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfWeek",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DayNameOfWeek",
+            "dataType": "string",
+            "sourceColumn": "DayNameOfWeek",
+            "sortByColumn": "DayNumberOfWeek",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DayNumberOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "DayNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "WeekNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "WeekNumberOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sortByColumn": "MonthNumberOfYear",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "MonthNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumberOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "CalendarQuarter",
+            "dataType": "int64",
+            "sourceColumn": "CalendarQuarter",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "CalendarSemester",
+            "dataType": "int64",
+            "sourceColumn": "CalendarSemester",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_DimDate",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_DimDate = Source{[Schema=\"dbo\",Item=\"DimDate\"]}[Data]",
+                "in",
+                "    dbo_DimDate"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "CalendarYear",
+                "ordinal": 0,
+                "column": "CalendarYear"
+              },
+              {
+                "name": "CalendarSemester",
+                "ordinal": 1,
+                "column": "CalendarSemester"
+              },
+              {
+                "name": "CalendarQuarter",
+                "ordinal": 2,
+                "column": "CalendarQuarter"
+              },
+              {
+                "name": "MonthName",
+                "ordinal": 3,
+                "column": "MonthName"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 4,
+                "column": "FullDate"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimDate"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Ventas",
+        "description": "Líneas de pedido (FactOrders): un registro por pedido y producto.",
+        "columns": [
+          {
+            "name": "OrderID",
+            "dataType": "int64",
+            "sourceColumn": "OrderID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "name": "ProductID",
+            "dataType": "int64",
+            "sourceColumn": "ProductID",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "OrderDateKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderDateKey",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "RequiredDateKey",
+            "dataType": "int64",
+            "sourceColumn": "RequiredDateKey",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ShippedDateKey",
+            "dataType": "int64",
+            "sourceColumn": "ShippedDateKey",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "sourceColumn": "CustomerSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "EmployeeSK",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ProductSK",
+            "dataType": "int64",
+            "sourceColumn": "ProductSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ShipperSK",
+            "dataType": "int64",
+            "sourceColumn": "ShipperSK",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "decimal",
+            "sourceColumn": "UnitPrice",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Discount",
+            "dataType": "decimal",
+            "sourceColumn": "Discount",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "FreightAllocated",
+            "dataType": "decimal",
+            "sourceColumn": "FreightAllocated",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate",
+            "isHidden": true,
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "RequiredDate",
+            "dataType": "dateTime",
+            "sourceColumn": "RequiredDate",
+            "isHidden": true,
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ShippedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ShippedDate",
+            "isHidden": true,
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "GrossAmount",
+            "dataType": "decimal",
+            "sourceColumn": "GrossAmount",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DiscountAmount",
+            "dataType": "decimal",
+            "sourceColumn": "DiscountAmount",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "NetAmount",
+            "dataType": "decimal",
+            "sourceColumn": "NetAmount",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition_FactOrders",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;NorthWindDW\",",
+                "    dbo_FactOrders = Source{[Schema=\"dbo\",Item=\"FactOrders\"]}[Data]",
+                "in",
+                "    dbo_FactOrders"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas Brutas",
+            "expression": "SUM ( Ventas[GrossAmount] )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Precio unitario por cantidad, antes del descuento."
+          },
+          {
+            "name": "Descuento",
+            "expression": "SUM ( Ventas[DiscountAmount] )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Importe descontado."
+          },
+          {
+            "name": "Ventas Netas",
+            "expression": "SUM ( Ventas[NetAmount] )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Ventas brutas menos descuento."
+          },
+          {
+            "name": "Flete",
+            "expression": "SUM ( Ventas[FreightAllocated] )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Flete del pedido prorrateado por línea."
+          },
+          {
+            "name": "Cantidad",
+            "expression": "SUM ( Ventas[Quantity] )",
+            "formatString": "#,0",
+            "description": "Unidades vendidas."
+          },
+          {
+            "name": "Órdenes",
+            "expression": "DISTINCTCOUNT ( Ventas[OrderID] )",
+            "formatString": "#,0",
+            "description": "Pedidos distintos."
+          },
+          {
+            "name": "Líneas",
+            "expression": "COUNTROWS ( Ventas )",
+            "formatString": "#,0",
+            "description": "Líneas de pedido."
+          },
+          {
+            "name": "Ticket Promedio",
+            "expression": "DIVIDE ( [Ventas Netas], [Órdenes] )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Ventas netas por pedido."
+          },
+          {
+            "name": "% Descuento",
+            "expression": "DIVIDE ( [Descuento], [Ventas Brutas] )",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "description": "Descuento sobre ventas brutas."
+          },
+          {
+            "name": "Ventas Netas YTD",
+            "expression": "IF ( MIN ( Fecha[FullDate] ) <= CALCULATE ( MAX ( Ventas[OrderDate] ), REMOVEFILTERS () ) && MAX ( Fecha[CalendarYear] ) > 0, TOTALYTD ( [Ventas Netas], Fecha[FullDate] ) )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Acumulado del año calendario hasta la fecha del contexto (en blanco después de la última venta)."
+          },
+          {
+            "name": "Ventas Netas Año Anterior",
+            "expression": "IF ( MIN ( Fecha[FullDate] ) <= CALCULATE ( MAX ( Ventas[OrderDate] ), REMOVEFILTERS () ) && MAX ( Fecha[CalendarYear] ) > 0, CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( Fecha[FullDate] ) ) )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Ventas netas del mismo período del año anterior (en blanco después de la última venta)."
+          },
+          {
+            "name": "Crecimiento Interanual %",
+            "expression": "DIVIDE ( [Ventas Netas] - [Ventas Netas Año Anterior], [Ventas Netas Año Anterior] )",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "description": "Variación de ventas netas respecto del mismo período del año anterior."
+          },
+          {
+            "name": "Ventas Netas Año Anterior Comparable",
+            "expression": "VAR UltimaVenta = CALCULATE ( MAX ( Ventas[OrderDate] ), REMOVEFILTERS () )\nRETURN\n    IF (\n        HASONEVALUE ( Fecha[CalendarYear] ),\n        CALCULATE (\n            [Ventas Netas],\n            SAMEPERIODLASTYEAR ( FILTER ( VALUES ( Fecha[FullDate] ), Fecha[FullDate] <= UltimaVenta ) )\n        )\n    )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Año anterior cortado en la última venta registrada en el modelo, para comparar años incompletos (1998 tiene pedidos hasta el 6 de mayo). Se calcula dentro de un año; en el total general queda en blanco."
+          },
+          {
+            "name": "Crecimiento Comparable %",
+            "expression": "IF (\n    HASONEVALUE ( Fecha[CalendarYear] ),\n    DIVIDE ( [Ventas Netas] - [Ventas Netas Año Anterior Comparable], [Ventas Netas Año Anterior Comparable] )\n)",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "description": "Crecimiento contra el mismo tramo de fechas del año anterior (en blanco en el total general)."
+          },
+          {
+            "name": "Ventas Netas por Fecha de Envío",
+            "expression": "CALCULATE ( [Ventas Netas], USERELATIONSHIP ( Ventas[ShippedDateKey], Fecha[DateKey] ) )",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "description": "Ventas netas asignadas a la fecha de envío (relación inactiva)."
+          },
+          {
+            "name": "Órdenes Enviadas Tarde",
+            "expression": "CALCULATE (\n    [Órdenes],\n    KEEPFILTERS (\n        FILTER (\n            ALL ( Ventas[ShippedDateKey], Ventas[ShippedDate], Ventas[RequiredDate] ),\n            Ventas[ShippedDateKey] <> 0 && Ventas[ShippedDate] > Ventas[RequiredDate]\n        )\n    )\n)",
+            "formatString": "#,0",
+            "description": "Pedidos enviados después de la fecha requerida."
+          },
+          {
+            "name": "Órdenes Sin Enviar",
+            "expression": "CALCULATE ( [Órdenes], Ventas[ShippedDateKey] = 0 )",
+            "formatString": "#,0",
+            "description": "Pedidos sin fecha de envío."
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "FactOrders"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "359d59a2-4922-50bd-b053-580211c401a6",
+        "fromTable": "Ventas",
+        "fromColumn": "CustomerSK",
+        "toTable": "Cliente",
+        "toColumn": "CustomerSK"
+      },
+      {
+        "name": "58476d55-53f6-509d-8e8f-d1ad956b3723",
+        "fromTable": "Ventas",
+        "fromColumn": "EmployeeSK",
+        "toTable": "Empleado",
+        "toColumn": "EmployeeSK"
+      },
+      {
+        "name": "63f36609-3f80-5ae3-adc8-d559af5c58e3",
+        "fromTable": "Ventas",
+        "fromColumn": "ProductSK",
+        "toTable": "Producto",
+        "toColumn": "ProductSK"
+      },
+      {
+        "name": "68497939-566a-53a6-a1e2-798c884a3249",
+        "fromTable": "Ventas",
+        "fromColumn": "ShipperSK",
+        "toTable": "Transportista",
+        "toColumn": "ShipperSK"
+      },
+      {
+        "name": "9560346f-8c07-58f0-bf2c-4d316ae39003",
+        "fromTable": "Ventas",
+        "fromColumn": "OrderDateKey",
+        "toTable": "Fecha",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "f126f6c5-e94c-508c-be34-4f21a5c5fc74",
+        "fromTable": "Ventas",
+        "fromColumn": "RequiredDateKey",
+        "toTable": "Fecha",
+        "toColumn": "DateKey",
+        "isActive": false
+      },
+      {
+        "name": "53d437f5-3612-5cdd-a407-c75ba4b5d12c",
+        "fromTable": "Ventas",
+        "fromColumn": "ShippedDateKey",
+        "toTable": "Fecha",
+        "toColumn": "DateKey",
+        "isActive": false
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  }
+}

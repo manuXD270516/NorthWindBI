@@ -9,6 +9,8 @@ Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "NorthWindDW", "NorthWindDW\
 EndProject
 Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "NorthWindETL", "NorthWindETL\NorthWindETL.dtproj", "{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}"
 EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "NorthWindOLAP", "NorthWindOLAP\NorthWindOLAP.smproj", "{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -49,6 +51,12 @@ Global
 		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|Any CPU.ActiveCfg = Development
 		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|x64.ActiveCfg = Development
 		{6E1C5F8A-3B2D-4C7E-9A41-0F2B8D5E7C13}.Release|x86.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Debug|Any CPU.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Debug|x64.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Debug|x86.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Release|Any CPU.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Release|x64.ActiveCfg = Development
+		{B3F2A7C4-5D18-4E6A-8C2F-91D4E7A05B36}.Release|x86.ActiveCfg = Development
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

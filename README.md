@@ -5,6 +5,7 @@ Data Management and Business Intelligence (MIAV1E704), UAGRM School of Engineeri
 - **Tarea 1.2 (modelo entidad-relación):** proyecto `NorthWindOLTP`.
 - **Tarea 2.2 (diseño e implementación del almacén de datos):** proyecto `NorthWindDW`.
 - **Tarea 3.2 (paquete ETL):** proyecto SSIS `NorthWindETL` (ver [Paquete ETL con SSIS](#paquete-etl-con-ssis-tarea-32)).
+- **Tarea 4.2 (cubo OLAP):** proyecto de Analysis Services tabular `NorthWindOLAP` (ver [Modelo tabular de Analysis Services](#modelo-tabular-de-analysis-services-tarea-42)).
 
 La solución sigue la estructura del proyecto de clase `BikeStoresBI` (`mclaure/Data-Management-BI`):
 
@@ -32,8 +33,10 @@ NorthWindDW/              Proyecto SQL Server: almacén de datos (modelo estrell
   Scripts/                  post-deploy: PackageConfig, calendario y fila "sin fecha"
 NorthWindETL/             Proyecto SSIS: DimCustomer, DimEmployee, DimProduct, DimShipper, FactOrders y Master (.dtsx)
   generador/                generador de los paquetes con la API de SSIS
-deploy/                   despliegue con sqlcmd (sin Visual Studio), prueba completa y ejecución del ETL (ejecutar_etl.ps1)
-tests/                    copia de datos, carga de prueba en T-SQL, prueba de humo y prueba incremental del ETL
+NorthWindOLAP/            Proyecto de Analysis Services tabular: NorthWindOLAP.smproj y NorthWind.bim
+  generador/                generador del modelo (generar_bim.py)
+deploy/                   despliegue con sqlcmd (sin Visual Studio), ejecución del ETL (ejecutar_etl.ps1) y despliegue del modelo tabular (desplegar_olap.ps1)
+tests/                    copia de datos, carga de prueba en T-SQL, prueba de humo, prueba incremental del ETL y prueba del modelo tabular
 ```
 
 ## Modelo del almacén
@@ -286,6 +289,119 @@ Limitaciones (como en el patrón de clase, salvo donde se indica):
 - `GetProductChangesByRowVersion` usa `INNER JOIN` con categorías y proveedores, así que un producto sin alguno de los dos no llega a la dimensión. `DimDate` cubre de 1996 a 2030.
 - `DimCustomer` deja una fila por cliente con un *Sort*, porque el procedimiento puede repetirlo si tiene varios perfiles demográficos. Hoy `CustomerCustomerDemo` está vacía.
 
+## Modelo tabular de Analysis Services (Tarea 4.2)
+
+Proyecto `NorthWindOLAP` (`NorthWindOLAP.smproj` + `NorthWind.bim`) sobre el almacén `NorthWindDW`, con el patrón de `BikeStoresOLAP` de la clase: nivel de compatibilidad 1600 (SQL Server 2022 y posteriores), origen estructurado con Power Query (`SQL/localhost;NorthWindDW`), una partición por tabla y modo en memoria (VertiPaq).
+
+### Modelo
+
+```
+                    Cliente (92)        Empleado (10)
+                         \                 /
+   Transportista (4) -- Ventas (2155) -- Producto (78)
+                           |  OrderDateKey (activa)
+                           |  RequiredDateKey, ShippedDateKey (inactivas)
+                        Fecha (12785, tabla de fechas)
+```
+
+| Tabla | Origen | Contenido |
+|---|---|---|
+| `Ventas` | `FactOrders` | Una fila por pedido y producto; importes y fechas de pedido, requerida y envío |
+| `Cliente` | `DimCustomer` | Clientes con geografía; `CustomerSK = -1` es el miembro desconocido, con país y región en NULL (hoy ninguna línea de venta lo usa) |
+| `Empleado` | `DimEmployee` | Vendedores con jefe y región de ventas |
+| `Producto` | `DimProduct` | Productos con categoría y proveedor |
+| `Transportista` | `DimShipper` | Empresas de envío |
+| `Fecha` | `DimDate` | Calendario 1996–2030 marcado como tabla de fechas; `DateKey = 0` es "Sin fecha" (pedidos sin enviar) |
+
+Las relaciones son de muchos a uno desde `Ventas` por clave sustituta. `Fecha` se relaciona tres veces con `Ventas`: por fecha de pedido (activa) y por fechas requerida y de envío (inactivas, que se usan con `USERELATIONSHIP`). En `Ventas` están ocultas las claves sustitutas, las claves y columnas de fecha (las fechas se filtran desde `Fecha`) y las columnas numéricas, que se analizan con las medidas. `OrderID` queda visible para bajar al detalle de un pedido. Los miembros -1 de las dimensiones tienen los atributos geográficos y la región en NULL, así que en un corte por país o región aparecerían como "(en blanco)"; con la carga actual ninguna línea apunta a ellos.
+
+Jerarquías:
+- `Fecha` › Calendario: Año › Semestre › Trimestre › Mes › Fecha (el mes se ordena por número).
+- `Producto` › Categoría - Producto.
+- `Cliente` › Geografía: País › Ciudad › Cliente.
+- `Empleado` › Región - Empleado.
+
+Medidas (tabla `Ventas`):
+
+| Medida | DAX |
+|---|---|
+| Ventas Brutas, Descuento, Ventas Netas, Flete, Cantidad | `SUM` de `GrossAmount`, `DiscountAmount`, `NetAmount`, `FreightAllocated`, `Quantity` |
+| Órdenes / Líneas | `DISTINCTCOUNT ( Ventas[OrderID] )` / `COUNTROWS ( Ventas )` |
+| Ticket Promedio, % Descuento | `DIVIDE ( [Ventas Netas], [Órdenes] )`, `DIVIDE ( [Descuento], [Ventas Brutas] )` |
+| Ventas Netas YTD | `TOTALYTD ( [Ventas Netas], Fecha[FullDate] )` |
+| Ventas Netas Año Anterior, Crecimiento Interanual % | `SAMEPERIODLASTYEAR` sobre el período completo |
+| Ventas Netas Año Anterior Comparable, Crecimiento Comparable % | Año anterior cortado en la última fecha con ventas del período |
+| Ventas Netas por Fecha de Envío | `USERELATIONSHIP ( Ventas[ShippedDateKey], Fecha[DateKey] )` |
+| Órdenes Enviadas Tarde, Órdenes Sin Enviar | Pedidos con envío posterior a la fecha requerida / con `ShippedDateKey = 0` |
+
+La comparación "comparable" existe porque 1998 solo tiene pedidos hasta el 6 de mayo: contra todo 1997, el crecimiento de 1998 da −28,6 %; contra el 1/1 al 6/5 de 1997 da +119,4 %. La fecha de corte es la última venta de todo el modelo (`REMOVEFILTERS`), no la del filtro actual, así que el comparable de un producto o un mes no depende de cuándo se vendió ese producto. Las medidas comparables solo devuelven valor con un único año en contexto; en el total general de varios años quedan en blanco.
+
+YTD y Año Anterior quedan en blanco en las fechas posteriores a la última venta (para que el YTD no se repita hasta fin de año) y en la fila "Sin fecha" (año 0).
+
+### Cómo se generó el modelo
+
+`NorthWind.bim` lo escribe `NorthWindOLAP/generador/generar_bim.py` (solo biblioteca estándar de Python; la salida es determinista). El script define tablas, columnas, relaciones, jerarquías y medidas, así que un cambio en el modelo se hace ahí y se vuelve a generar. El `.smproj` es el del patrón de clase y abre el modelo en Visual Studio con la extensión *Microsoft Analysis Services Projects 2022+* 4.0.0. Las notas de esa versión en el Visual Studio Marketplace declaran soporte para Visual Studio 2026, y el manifiesto del `.vsix` admite las versiones 17.0 a 18.x de Visual Studio.
+
+### Cómo desplegarlo
+
+Requiere la instancia tabular de Analysis Services (`MSSQLServerOLAPService`) y NorthWindDW cargado por el ETL. Desde la carpeta `NorthWindBI`:
+
+```powershell
+# 1. (opcional) Regenerar el modelo
+python NorthWindOLAP\generador\generar_bim.py
+# 2. Dar lectura en NorthWindDW a la cuenta de servicio de SSAS, desplegar el .bim con TOM (TMSL createOrReplace) y procesarlo
+.\deploy\desplegar_olap.ps1
+# 3. Conciliar el modelo con el almacén (consultas DAX por el proveedor MSOLAP contra SQL)
+.\tests\05_prueba_olap.ps1
+```
+
+`desplegar_olap.ps1` usa `Microsoft.AnalysisServices.Tabular.dll`, que instala SQL Server con Integration Services, y no guarda credenciales: el procesamiento corre con la cuenta de servicio de SSAS (`NT Service\MSSQLServerOLAPService`), que recibe `db_datareader` en NorthWindDW. Ese paso crea el login y el usuario si no existen, así que quien corre el script necesita permisos para administrar logins en SQL Server (por ejemplo `sysadmin`) y ser administrador de Analysis Services. Desde Visual Studio: abrir `NorthWindBI.sln`, clic derecho en `NorthWindOLAP` y *Deploy*. El modelo se consulta desde Excel (Datos › Obtener datos › Desde Analysis Services, servidor `localhost`, base `NorthWindOLAP`), Power BI o SSMS.
+
+### Verificación del modelo
+
+Despliegue y procesamiento en SQL Server 2025 Developer (Analysis Services 17.0, modo tabular), 2026-12-08:
+
+```
+Base NorthWindOLAP, compatibilidad 1600
+   Cliente        partición Ready  medidas= 0 jerarquías=1
+   ...
+   Ventas         partición Ready  medidas=17 jerarquías=0
+```
+
+`tests/05_prueba_olap.ps1` (consultas DAX contra SQL sobre NorthWindDW):
+
+```
+OK    Cliente: 92 filas (DW: 92)  ... Ventas: 2155 filas (DW: 2155)
+OK    Órdenes = 830 | Ventas Brutas = 1,354,458.5900 | Descuento = 88,665.5505
+OK    Ventas Netas = 1,265,793.0395 | Flete = 64,942.6900 | Cantidad = 51,317
+OK    Ventas netas por año de pedido, por categoría, por país, por región de ventas; órdenes por transportista
+OK    Ventas Netas YTD al 30/06/1997 = 281,465.9700 (SQL: 281,465.9700)
+OK    Ventas Netas Año Anterior para 1998 = 617,085.2035 (ventas 1997)
+OK    Año Anterior Comparable para 1998 = 200,823.8375 (SQL 01/01/1997 a 06/05/1997: 200,823.8375)
+OK    Crecimiento Comparable 1998 = 119.41%
+OK    Año Anterior Comparable de enero de 1998 = 61,258.0700 (todo enero de 1997: 61,258.0700)
+OK    Comparable aditivo: suma por producto 200,823.8375 = total 200,823.8375
+OK    Comparable en blanco en el total general (varios años)
+OK    YTD 440,623.8660 al 06/05/1998 (última venta), en blanco al 31/12/1998 y año 0 en blanco
+OK    Ventas netas por año de envío (relación inactiva); Órdenes Sin Enviar = 21; Órdenes Enviadas Tarde = 37
+PRUEBA OLAP OK: 31 comprobaciones
+```
+
+Ejemplo de análisis por año:
+
+| Año | Órdenes | Ventas netas | Ticket promedio | Crecimiento interanual | Crecimiento comparable |
+|---|---:|---:|---:|---:|---:|
+| 1996 (jul–dic) | 152 | 208.083,97 | 1.368,97 | — | — |
+| 1997 | 408 | 617.085,20 | 1.512,46 | +196,6 % | +196,6 % |
+| 1998 (ene–may) | 270 | 440.623,87 | 1.631,94 | −28,6 % | +119,4 % |
+
+Limitaciones:
+- El modelo se procesa completo; no hay particiones incrementales. Con este volumen tarda segundos.
+- Las dimensiones son de tipo 1, como el almacén, así que los cortes usan los atributos actuales.
+- El modelo no tiene roles: solo los administradores del servidor de Analysis Services pueden consultarlo. Para que otros usuarios lo abran desde Excel o Power BI habría que agregar un rol de lectura.
+- Las etiquetas de semestre y trimestre son las de `DimDate` (números), sin el año delante; en la jerarquía se leen bien porque cuelgan del año.
+- El crecimiento de 1997 se calcula contra 1996, que solo tiene datos desde julio.
+
 ## Uso de IA
 
-El diseño, los scripts y el generador de los paquetes SSIS se prepararon con la asistencia de Claude (Anthropic). El estudiante los revisó y aprobó.
+El diseño, los scripts, el generador de los paquetes SSIS y el generador del modelo tabular se prepararon con la asistencia de Claude (Anthropic). El estudiante los revisó y aprobó.
